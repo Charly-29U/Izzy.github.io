@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Ti, Mi Amor</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color:#8b0000;
+      margin:25px 0 5px;
+      text-align:center;
+    }
+
+    .dedicatoria {
+      text-align:center;
+      color:#5a1f1f;
+      font-size:1.1em;
+      margin-bottom:20px;
+      max-width:700px;
+    }
+
+    .container {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+      width:90%;
+      max-width:1000px;
+      margin-bottom:40px;
+    }
+
+    .carta {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .carta-inner {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .carta.abierta .carta-inner {
+      transform: rotateY(180deg);
+    }
+
+    .cara {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      box-sizing:border-box;
+      text-align:center;
+    }
+
+    .frente {
+      background: linear-gradient(135deg, #c9184a, #ff758f);
+      color:white;
+      font-size:1.2em;
+    }
+
+    .reverso {
+      background:white;
+      transform: rotateY(180deg);
+      flex-direction:column;
+    }
+
+    .reverso img {
+      width:100%;
+      height:160px;
+      border-radius:15px;
+      object-fit:cover;
+      margin-bottom:10px;
+    }
+
+    .poesia {
+      color:#4b2c2c;
+      font-size:0.95em;
+      line-height:1.4;
+      max-height:90px;
+      overflow-y:auto;
+      padding-right:5px;
+    }
+
+    .poesia strong {
+      color:#c9184a;
+    }
+
+    button {
+      background:#c9184a;
+      color:white;
+      border:none;
+      border-radius:30px;
+      padding:15px 30px;
+      font-size:1em;
+      cursor:pointer;
+      box-shadow:0 8px 20px rgba(0,0,0,.25);
+      margin-bottom:30px;
+    }
+
+    .corazon {
+      position: fixed;
+      bottom: 0;
+      animation: flotar 4s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.8); opacity: 0; }
+    }
+
+    audio {
+      display:none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Para Ti, My Little Princess ❤️‍🩹👸🏽</h1>
+<div class="dedicatoria">
+  Cada carta guarda una parte de lo que sentimos.
+  Tócalas y descúbrelo, <strong>Isabel</strong>.
+</div>
+
+<div class="container">
+
+  <!-- CARTA 1 -->
+  <div class="carta" onclick="toggleCarta(this)">
+    <div class="carta-inner">
+      <div class="cara frente">Nuestro Amor 💌</div>
+      <div class="cara reverso">
+        <img src="foto4.jpg">
+        <div class="poesia">
+          Nuestro amor se eligió sin permiso,<br>
+          creció sin miedo,<br>
+          y aprendió a quedarse.<br>
+          No soy yo sin ti,<br>
+          no eres tú sin mí:<br>
+          somos un mismo latido, <strong>Isabel</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARTA 2 -->
+  <div class="carta" onclick="toggleCarta(this)">
+    <div class="carta-inner">
+      <div class="cara frente">Mis Promesas 💍</div>
+      <div class="cara reverso">
+        <img src="foto3.jpg">
+        <div class="poesia">
+          Nos prometemos incluso en silencio,<br>
+          cuando las fuerzas faltan<br>
+          pero el amor sobra.<br>
+          Prometemos quedarnos,<br>
+          no porque sea fácil,<br>
+          sino porque somos hogar.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARTA 3 -->
+  <div class="carta" onclick="toggleCarta(this)">
+    <div class="carta-inner">
+      <div class="cara frente">Mi Refugio 🤍</div>
+      <div class="cara reverso">
+        <img src="foto2.jpg">
+        <div class="poesia">
+          Cuando el mundo pesa,<br>
+          nos encontramos.<br>
+          Tú eres mi calma,<br>
+          yo soy tu abrigo,<br>
+          y juntos aprendimos<br>
+          que amar también es descansar.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARTA 4 -->
+  <div class="carta" onclick="toggleCarta(this)">
+    <div class="carta-inner">
+      <div class="cara frente">Para Siempre ♾️</div>
+      <div class="cara reverso">
+        <img src="foto1.jpg">
+        <div class="poesia">
+          Nuestro para siempre no es una fecha,<br>
+          es la forma en que nos miramos.<br>
+          Es elegirnos hoy,<br>
+          mañana,<br>
+          y cada vez que el amor<br>
+          nos vuelva a poner a prueba.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<button onclick="lanzarCorazones(); iniciarMusica();">
+  Presiona con amor 💕
+</button>
+
+<audio id="musica">
+  <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  let musicaIniciada = false;
+
+  function toggleCarta(carta){
+    carta.classList.toggle('abierta');
+    iniciarMusica();
+    lanzarCorazones();
+  }
+
+  function iniciarMusica(){
+    if(musicaIniciada) return;
+    document.getElementById('musica').play();
+    musicaIniciada = true;
+  }
+
+  function lanzarCorazones(){
+    for(let i=0;i<20;i++){
+      const c=document.createElement('div');
+      c.className='corazon';
+      c.innerHTML='❤️';
+      c.style.left=Math.random()*window.innerWidth+'px';
+      c.style.fontSize=(20+Math.random()*30)+'px';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),4000);
+    }
+  }
+</script>
+
+</body>
+</html>
